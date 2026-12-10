@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vkap — мессенджер для Android</title>
+<meta name="description" content="Vkap — простой и быстрый мессенджер для Android. Личные чаты, группы, контакты по почте. Бесплатно, без рекламы.">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root{
+    --blue:#0a66ff;
+    --blue-dark:#083ec8;
+    --ink:#0f1220;
+    --muted:#6b7280;
+    --bg:#f6f8ff;
+    --card:#ffffff;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(160%) blur(14px);
+    background:rgba(246,248,255,.82);
+    border-bottom:1px solid rgba(10,102,255,.10);
+  }
+  .nav{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+  .brand img{width:34px;height:34px;border-radius:9px;display:block}
+  .nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+  .nav nav a{text-decoration:none;color:#475069;font-weight:500}
+  .nav nav a:hover{color:var(--blue)}
+
+  /* hero */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:72px 0 56px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(10,102,255,.10);color:#0a4bd8;
+    font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;
+    margin-bottom:18px;
+  }
+  .pill span{width:7px;height:7px;border-radius:50%;background:#12b76a;display:inline-block}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-1.2px;margin:0 0 18px}
+  h1 b{color:var(--blue)}
+  .lead{font-size:18px;color:#4b5468;margin:0 0 28px;max-width:520px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#3da3ff,var(--blue-dark));
+    color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+    padding:15px 26px;border-radius:16px;
+    box-shadow:0 10px 24px rgba(10,102,255,.32);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(10,102,255,.38)}
+  .btn small{display:block;font-weight:500;font-size:12px;opacity:.85}
+  .meta{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* phone mock */
+  .phone{
+    justify-self:center;
+    width:300px;height:600px;border-radius:44px;
+    background:linear-gradient(160deg,#1f8bff,#0a4bd8);
+    padding:12px;
+    box-shadow:0 40px 70px rgba(10,60,180,.35), inset 0 0 0 2px rgba(255,255,255,.25);
+    position:relative;
+  }
+  .screen{background:#eef3ff;height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+  .screen-top{background:#fff;padding:16px 16px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e6ecfb}
+  .screen-top img{width:32px;height:32px;border-radius:9px}
+  .screen-top .t{font-weight:700;font-size:14px}
+  .screen-top .s{font-size:11px;color:#12b76a;font-weight:600}
+  .chat{padding:14px;display:flex;flex-direction:column;gap:9px;flex:1;background:linear-gradient(180deg,#f7faff,#e9f0ff)}
+  .msg{max-width:78%;padding:9px 12px;border-radius:14px;font-size:12.5px;box-shadow:0 2px 6px rgba(16,40,100,.06)}
+  .in{background:#fff;border-bottom-left-radius:5px;align-self:flex-start}
+  .out{background:linear-gradient(135deg,#3da3ff,#0a66ff);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+  .inbar{margin:8px 12px 12px;background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;color:#9aa3b8}
+
+  /* features */
+  section{padding:64px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .head h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 12px;letter-spacing:-.6px}
+  .head p{margin:0;color:var(--muted);font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:24px;
+    border:1px solid rgba(10,102,255,.08);
+    box-shadow:0 12px 28px rgba(16,40,100,.05);
+  }
+  .ico{
+    width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(10,102,255,.10);font-size:21px;margin-bottom:14px;
+  }
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;background:#fff;border-radius:var(--radius);padding:26px 22px 22px;border:1px solid rgba(10,102,255,.08)}
+  .step:before{
+    counter-increment:s;content:counter(s);
+    position:absolute;top:-16px;left:22px;
+    width:34px;height:34px;border-radius:12px;
+    background:linear-gradient(135deg,#3da3ff,#0a4bd8);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:15px;
+  }
+  .step h3{margin:6px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{
+    background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:10px;
+    border:1px solid rgba(10,102,255,.08);
+  }
+  summary{cursor:pointer;font-weight:600;font-size:15px}
+  details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+  /* final cta */
+  .final{
+    background:linear-gradient(135deg,#1f8bff,#082f96);
+    border-radius:28px;color:#fff;text-align:center;padding:56px 24px;
+    box-shadow:0 24px 50px rgba(10,60,180,.28);
+  }
+  .final h2{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px)}
+  .final p{margin:0 auto 26px;max-width:520px;color:rgba(255,255,255,.82)}
+  .final .btn{background:#fff;color:#0a4bd8;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+  footer{padding:34px 0 46px;color:#7b849c;font-size:13px;text-align:center}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:44px;text-align:center}
+    .lead{margin-left:auto;margin-right:auto}
+    .cta{justify-content:center}
+    .phone{display:none}
+    .grid,.steps{grid-template-columns:1fr}
+    .nav nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="Vkap">Vkap</a>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="pill"><span></span>Работает 24/7 в облаке</div>
+      <h1>Мессенджер <b>Vkap</b><br>для Android</h1>
+      <p class="lead">Личные чаты и группы, контакты по почте, мгновенная доставка сообщений. Без рекламы и подписок.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/iageyebannij-ops/vkap/releases/download/v1.0/Vkap.apk" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Скачать APK<small>85 МБ · Android 8+</small></span>
+        </a>
+      </div>
+      <p class="meta">Бесплатно · Без регистрации по телефону · Только почта и пароль</p>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="screen-top">
+          <img src="assets/icon.png" alt="">
+          <div>
+            <div class="t">Vkap</div>
+            <div class="s">● в сети</div>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="msg in">Привет! Ты уже скачал Vkap?</div>
+          <div class="msg out">Да, поставил за минуту 👍</div>
+          <div class="msg in">Создадим группу для наших?</div>
+          <div class="msg out">Уже создал, добавляю тебя</div>
+          <div class="msg in">Отлично, пишу там!</div>
+        </div>
+        <div class="inbar">Сообщение…</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="head">
+      <h2>Всё нужное — и ничего лишнего</h2>
+      <p>Vkap делает простые вещи хорошо: пишешь — и сообщение доходит.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>Быстрые сообщения</h3>
+        <p>Новые сообщения появляются в чате автоматически, без обновления страницы.</p>
+      </div>
+      <div class="card">
+        <div class="ico">👥</div>
+        <h3>Группы</h3>
+        <p>Собирайте друзей, класс или команду в один чат за пару нажатий.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔎</div>
+        <h3>Контакты по почте</h3>
+        <p>Никаких номеров телефона: добавляйте людей по e-mail.</p>
+      </div>
+      <div class="card">
+        <div class="ico">☁️</div>
+        <h3>Облако 24/7</h3>
+        <p>Сервер работает постоянно — компьютер держать включённым не нужно.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔐</div>
+        <h3>Вход по паролю</h3>
+        <p>Пароль не хранится в приложении — только токен сессии на вашем устройстве.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🎁</div>
+        <h3>Бесплатно</h3>
+        <p>Без рекламы, платных подписок и ограничений на количество сообщений.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="head">
+      <h2>Установка за три шага</h2>
+      <p>APK — обычный установочный файл Android.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Скачайте файл</h3>
+        <p>Нажмите «Скачать APK». Браузер может предупредить о файле — это нормально.</p>
+      </div>
+      <div class="step">
+        <h3>Разрешите установку</h3>
+        <p>В запросе выберите «Разрешить из этого источника» и подтвердите установку.</p>
+      </div>
+      <div class="step">
+        <h3>Зарегистрируйтесь</h3>
+        <p>Откройте Vkap, вкладка «Регистрация»: имя, почта, пароль. Готово.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="head">
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Почему APK, а не Google Play?</summary>
+        <p>Приложение молодое, поэтому распространяется напрямую файлом. Установка занимает меньше минуты.</p>
+      </details>
+      <details>
+        <summary>Нужен ли номер телефона?</summary>
+        <p>Нет. Для регистрации достаточно почты и пароля — SMS и звонки не нужны.</p>
+      </details>
+      <details>
+        <summary>Где хранятся сообщения?</summary>
+        <p>На облачном сервере Back4App. Приложение только отправляет и получает их, поэтому телефон и компьютер можно выключать.</p>
+      </details>
+      <details>
+        <summary>Это безопасно?</summary>
+        <p>Пароль не сохраняется на устройстве, вместо него — токен сессии. Не передавайте пароль никому, даже тем, кто представляется поддержкой.</p>
+      </details>
+      <details>
+        <summary>Можно ли переписываться группой?</summary>
+        <p>Да. В меню «⋯» выберите «Создать группу», отметьте контакты — и общий чат готов.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>Начните общение прямо сейчас</h2>
+      <p>Скачайте Vkap, зарегистрируйтесь по почте и пригласите друзей одной кнопкой.</p>
+      <a class="btn" href="https://github.com/iageyebannij-ops/vkap/releases/download/v1.0/Vkap.apk" download>Скачать Vkap</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Vkap · мессенджер для Android · 2026
+</footer>
+
+</body>
+</html>
